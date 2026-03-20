@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>葛文慧我爱你</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #ff69b4;
+      text-align: center;
+    }
+
+    #love {
+      font-size: 6vw;
+      font-weight: bold;
+      text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4;
+      animation: pulse 2s infinite alternate;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff69b4;
+      transform: rotate(45deg);
+      animation: fall linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .heart:before, .heart:after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff69b4;
+      border-radius: 50%;
+    }
+
+    .heart:before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart:after {
+      top: 0;
+      left: -10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="love">葛文慧我爱你</div>
+
+  <script>
+    const body = document.body;
+    const loveText = document.getElementById('love');
+    const heartCount = 50;
+
+    for (let i = 0; i < heartCount; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * 100 + 'vh';
+
+      const size = Math.random() * 20 + 10;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+
+      const duration = Math.random() * 10 + 5;
+      heart.style.animationDuration = duration + 's';
+
+      heart.style.animation = `fall ${duration}s linear forwards`;
+
+      const hue = 330 + Math.random() * 30;
+      heart.style.background = `hsl(${hue}, 100%, 70%)`;
+
+      body.appendChild(heart);
+
+      setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(() => {
+      loveText.style.opacity = Math.random() > 0.5 ? 1 : 0.8;
+    }, 500);
+
+    body.addEventListener('click', (e) => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+
+      const size = Math.random() * 20 + 10;
+      heart.style.width = size + 'px';
+      heart.style.height = size + 'px';
+      heart.style.background = `hsl(340, 100%, 70%)`;
+
+      body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    });
+  </script>
+</body>
+</html>
